@@ -13,7 +13,7 @@ router.register(r'queries', QueryViewSet, basename='query'),
 router.register(r'blogs', BlogViewSet, basename='blog'),
 router.register(r'articles', ArticleViewSet, basename='article'),
 urlpatterns = [
-    path('api/', include(router.urls)), 
-    path('', roadmap_view, name='roadmap'),
+    path('', include(router.urls)), 
+    path('roadmap', roadmap_view, name='roadmap'),
     path('resource/', resource_view, name='resource'),
 ]
