@@ -1,32 +1,37 @@
 from django.test import TestCase
 from django.contrib.auth.models import User
-from mpook.models import Community, Forum, Profile, Post, Answer, Search, Review, LearningPath, PathStep
+from mpook.models import  Profile, Tag, Query, Blog, Article
 
 
 class AllModelsQuickTest(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(username='Otay', password='mook55')
+        self.other_user = User.objects.create_user(username='ReviewUser', password='ook22')
+        
+        self.profile = Profile.objects.create(user=self.user,  code_field='backend', tools_stack='python, django')
+        self.tag = Tag.objects.create(name='django', slug='python')
+        self.query = Query.objects.create(user=self.user, profile=self.profile, title='why learn code on django need time', bug_text='there is many file when installed django and do not know how to use it', explain='it is simple just begin you know orm and drf')
+        self.blog = Blog.objects.create(profile=self.profile, user=self.user, name='knood')
+        self.article = Article.objects.create(blog=self.blog, user=self.user, title='Lenix', content='how to use system lenix', url='https://www.bing.com/')
+        
+        self.tag.tag_query.add(self.query)
+        self.tag.tag_article.add(self.article)
+    
     def test_all_models_creation_and_str(self):
-        user = User.objects.create_user(username='Otay', password='mook55')
-        other_user = User.objects.create_user(username='ReviewUser', password='ook22')
-
-        comm = Community.objects.create(name='برمجة')
-        forum = Forum.objects.create(community=comm, name_forum='باك أند')
-        
-        profile = Profile.objects.create(user=user, primary_forum=forum, level='Junior')
-        profile.joined_forums.add(forum)
-        post = Post.objects.create(profile=profile, user=user, address='Django guide for beginner', query='test')
-        answer = Answer.objects.create(post=post, user=user, content='test answer')
-
-        search = Search.objects.create(community=comm ,user=user, title='API', abstract='how to link between backend and frontend')
-        review = Review.objects.create(search=search, user=user, review_text='it is good but you need to know about  other field to link')
-        review.likes.add(other_user)
-        path = LearningPath.objects.create(community=comm, title='Backend Path', description='Learn Django', user=user)
-        step = PathStep.objects.create(path=path, search=search, order=1)
-        
-        all_objects = [comm, forum, profile, post, answer, search, review, path, step]
+        all_objects = [self.profile, self.tag, self.query, self.blog, self.article]
         for obj in all_objects:
-            self.assertTrue(isinstance(str(obj), str))
+            self.assertTrue(str(obj))
             self.assertIsNotNone(obj.pk)
-
+       
+    def test_specific_str_outcomes(self):
+       
+       self.assertEqual(str(self.tag), 'django')
+       self.assertEqual(str(self.blog), 'knood')
+       
+        
+        
+    
+              
 
 
 

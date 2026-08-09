@@ -1,102 +1,55 @@
 from django.db import models
 from django.contrib.auth.models import User
 
-
 # Create your models here.
 
-class Community(models.Model):
-    name = models.CharField(max_length=150, unique=True, verbose_name='المجتمع')
+class Profile(models.Model):
+     
+    CODES_FIELD = [('backend', 'BACKEND'), ('frontend', 'FRONTEND'), ('fullstack', 'FULLSTACK'), ('mobile_dev', 'MOBILE_DEV'), ('desktop_dev', 'DESKTOP'),
+                   ('game_dev', 'GAME_DEV'), ('devops_cloud', 'DEVOPS_CLOUD'), ('Cybersecurity', 'CYBERSECUIRTY'), 
+                   ('Ai & Data Engineering', 'AI & DATA'), ('embedded_iot', 'EMBEDDED_IOT'), ('blockchain', 'BLOCK_CHAIN'), ('qa_testing', 'TESTSING')]
 
+
+    user = models.OneToOneField(User, on_delete=models.PROTECT, verbose_name='الملف الشخصي', related_name='user_profile')
+    code_field = models.CharField(max_length=100, choices=CODES_FIELD, verbose_name='مجالات برمجة', help_text='يجب أن يكون تخصصك في مجال برمجي و متعلق بالبرمجة مثل الأمن المعلومات والذكاء الأصطناعي')
+    tools_stack = models.CharField(max_length=200, blank=True, help_text='python-django-postersql')
+    picture = models.ImageField(upload_to='profile_pic/', blank=True, null=True, verbose_name='صورة ملف الشخصي')
+    dev_url = models.URLField(max_length=500, blank=True,  null=True, verbose_name='رابط أعمالك', help_text='link website portfolio for Dev like github')
+    created_at = models.DateTimeField(auto_now_add=True)
+    is_verified = models.BooleanField(default=False)
+    
+
+    def __str__(self):
+        return self.code_field
+    
     class Meta:
-        verbose_name = 'المجتمع'
-        verbose_name_plural = 'المجتمعات'
+        ordering = ['code_field']
+
+        
+
+class Tag(models.Model):
+    
+    name = models.CharField(max_length=100, unique=True)
+    slug = models.SlugField(max_length=100, unique=True)
+
 
     def __str__(self):
         return self.name
-
-
-class Forum(models.Model):
-    community = models.ForeignKey(Community, on_delete=models.PROTECT, related_name='forum_community', verbose_name='المجتمع التابع له')
-    name_forum = models.CharField(max_length=150, verbose_name='أسم المنتدي')
-
-    class Meta:
-        verbose_name = 'منتدي'
-        verbose_name_plural = 'المنتديات'
-        unique_together = ('community', 'name_forum')
-        ordering = ['community', 'name_forum']
-
-    def __str__(self):
-        
-        return  f"{self.community.name} -> {self.name_forum}"
-
-    
-class Profile(models.Model):
-    
-    LEVEL_CHOICES = [
-        ('Junior', 'مبتديء'),
-        ('Senior', 'محترف')
-    ]
-     
-    user = models.OneToOneField(User, on_delete=models.PROTECT, related_name='user_profile')
-    primary_forum = models.ForeignKey(Forum, on_delete=models.PROTECT, null=True, related_name='specialist_profile', verbose_name='التخصص')
-    level = models.CharField(max_length=100, choices=LEVEL_CHOICES, verbose_name='المستوي')
-    joined_forums = models.ManyToManyField(Forum, blank=True, related_name='joined_forums', verbose_name='المنتديات المنضم اليها')
-    portfolio_url = models.URLField(max_length=500, blank=True,  null=True, verbose_name='معرض ألاعمال')
-    bio_headline = models.CharField(max_length=200, blank=True, null=True, verbose_name='وصف لي أهم أنجازاتك')
-    
-
-    class Meta:
-        verbose_name = "ملف الشخصي"
-        verbose_name_plural = "ملفات المستخدمين"
-
-    def __str__(self):
-        forum_name = self.primary_forum.name_forum if self.primary_forum else 'بدون تخصص'
-        return f"{self.user.username} - {self.get_level_display()} ({forum_name})"
-    
-
-class Post(models.Model):
-    profile = models.ForeignKey(Profile, on_delete=models.PROTECT, related_name='profile_post')
-    address = models.CharField(max_length=75, verbose_name='عنوان')
-    query = models.TextField(verbose_name='ألسؤال')
-    user = models.ForeignKey(User, on_delete=models.PROTECT, verbose_name='كاتب',  related_name='user_post')
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    def __str__(self):
-        return f"منشور: {self.address[:30]} بواسطة {self.user.username}"
     
     class Meta:
-        ordering = ['-created_at']
-
-        verbose_name = 'منشور'
-        verbose_name_plural = 'المنشورات'
-
-
-class Answer(models.Model):
-    post = models.ForeignKey(Post, on_delete=models.PROTECT, related_name='post_answer')
-    content = models.TextField(verbose_name='ألاجابة')
-    user = models.ForeignKey(User, on_delete=models.PROTECT, verbose_name='كاتب',  related_name='user_answer')
-    created_at = models.DateTimeField(auto_now_add=True)
-    link_answer = models.URLField(verbose_name='رابط')
+        ordering = ['name']
     
-    def __str__(self):
-        return f" إجابة بواسطة {self.user.username} علي {self.post.address[:20]}"
 
-    class Meta:
-        ordering = ['-created_at']
-        
-        verbose_name = 'اجابة'
-        verbose_name_plural = 'الأجابات'
-
-
-class Search(models.Model):
-    community = models.ForeignKey(Community, on_delete=models.PROTECT, related_name='community_search', verbose_name='بحوث المجتمع')
-    user = models.ForeignKey(User, on_delete=models.PROTECT, verbose_name='باحث', related_name='user_search')
-    title = models.CharField(max_length=55, verbose_name='عنوان البحث')
-    abstract = models.TextField(verbose_name='البحث بالكامل')
-    seeker_note = models.CharField(max_length=300, blank=True, null=True, verbose_name='ملاحظة الباحث')
+class Query(models.Model):
+    
+    profile = models.ForeignKey(Profile, on_delete=models.PROTECT, related_name='profile_query')
+    tag = models.ManyToManyField(Tag, related_name='tag_query')
+    user = models.ForeignKey(User, on_delete=models.PROTECT, verbose_name='كاتب',  related_name='user_query')
+    title = models.CharField(max_length=85, verbose_name='عنوان', help_text='صيغة عنوان السؤال في أطار حل مشكلة منطقية في الأكواد')
+    bug_text = models.TextField(max_length=500, verbose_name='الخلل في الأكواد')
+    explain = models.TextField(max_length=500, verbose_name='شرح منطقي')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    is_published = models.BooleanField(default=True, verbose_name='نشرت')
 
 
     def __str__(self):
@@ -104,61 +57,41 @@ class Search(models.Model):
     
     class Meta:
         ordering = ['-created_at']
-    verbose_name = "بحث"
-    verbose_name_plural = "الابحاث"
-    
+        
 
-    @property
-    def mpook_share_link(self):
-        return f"https://mpook.com/search/{self.id}/"
+class Blog(models.Model):
 
-
-class Review(models.Model):
-    search = models.ForeignKey(Search, on_delete=models.PROTECT, related_name='search_review')
-    review_text = models.TextField(verbose_name='المراجعة')
-    user = models.ForeignKey(User, on_delete=models.PROTECT, related_name='user_review')
-    likes = models.ManyToManyField(User, related_name='user_likes', blank=True, verbose_name='المؤيدون')
-    created_at = models.DateTimeField(auto_now_add=True)
-
+    user = models.ForeignKey(User, on_delete=models.PROTECT, verbose_name='صاحب المدونة', related_name='user_blog')
+    profile = models.ForeignKey(Profile, on_delete=models.PROTECT, related_name='profile_blog')
+    name = models.CharField(max_length=80, verbose_name='اسم المدونة', unique=True)
+    description = models.TextField(max_length=350, verbose_name='وصف المدونة')
+     
 
     def __str__(self):
-        return f"مراجعة من {self.user.username} علي {self.search.title}"
+        return self.name
     
     class Meta:
-        ordering = ['-created_at']
-        verbose_name = 'مراجعة'
-        verbose_name_plural = 'مراجعات'
+        ordering = ['name']
 
-
-class LearningPath(models.Model):
-    community = models.ForeignKey(Community, on_delete=models.PROTECT, related_name='community_learningpath', verbose_name='المجتمع التابع له')
-    title = models.CharField(max_length=100, verbose_name='عنوان مسار التعلم')
-    description = models.TextField(verbose_name='وصف المسار')
-    user = models.ForeignKey(User, on_delete=models.PROTECT, related_name='user_learningpath', verbose_name='صاحب المسار')
+        
+class Article(models.Model):
+    
+    user = models.ForeignKey(User, on_delete=models.PROTECT, verbose_name='كاتب المقال', related_name='user_article')
+    blog = models.ForeignKey(Blog, on_delete=models.PROTECT, related_name='blog_article')
+    tag = models.ManyToManyField(Tag, related_name='tag_article')
+    title = models.CharField(max_length=80, verbose_name='عنوان المقال', help_text='عنوان المقال لموضوع تقني يتعلق بالبرمجة')
+    content = models.TextField(max_length=1000, verbose_name='محتوي المفال')
+    url = models.URLField(max_length=300, blank=True,  null=True, verbose_name='رابط')
     created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
 
     def __str__(self):
         return self.title
     
     class Meta:
-        ordering = ['title']
-        verbose_name = 'مسار التعلم'
-        verbose_name_plural = 'مسارات التعلم'
-
-
-class PathStep(models.Model):
-    path = models.ForeignKey(LearningPath, on_delete=models.PROTECT, related_name='learningpath_pathstep', verbose_name='المسار')
-    search = models.ForeignKey(Search, on_delete=models.PROTECT, verbose_name='البحث المرتبط بهذه الخطوة')
-    order = models.PositiveIntegerField(verbose_name='ترتيب الخطوة')
-    
-    class Meta:
-        ordering = ['order']
-        unique_together = ('path', 'order')
-        verbose_name = 'خطوة في المسار'
-        verbose_name_plural = 'خطوات المسار'
-
-    def __str__(self):
-        return f"الخطوة {self.order} في مسار: {self.path.title}"
+        ordering = ['-created_at']
+        
 
 
 

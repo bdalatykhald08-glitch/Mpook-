@@ -2,20 +2,6 @@ from rest_framework.test import APITestCase
 from django.urls import reverse
 from rest_framework import status
 
-class CommunityTest(APITestCase):
-    def test_get_all_communities(self):
-        
-        url = reverse('community-list')
-        response = self.client.get(url)
-        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
-
-
-class ForumTest(APITestCase):
-    def test_get_nameforum(self):
-
-        url = reverse('forum-list')
-        response = self.client.get(url)
-        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
 
 class ProfileTest(APITestCase):
@@ -26,54 +12,36 @@ class ProfileTest(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
 
-class PostTest(APITestCase):
-    def test_create_post(self):
+class TagTest(APITestCase):
+    def test_create_tag(self):
         
-        url = reverse('post-list')
+        url = reverse('tag-list')
         response = self.client.post(url, data={})
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
 
-class AnswerTest(APITestCase):
-    def test_create_answer(self):
+class QueryTest(APITestCase):
+    def test_create_query(self):
 
-        url = reverse('answer-list')
+        url = reverse('query-list')
         response = self.client.post(url, data={})
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
 
-class SearchTest(APITestCase):
-    def test_look_search(self):
+class BlogTest(APITestCase):
+    def test_look_blog(self):
         
-        url = reverse('search-list')
+        url = reverse('blog-list')
         response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
 
-class ReviewTest(APITestCase):
+class ArticleTest(APITestCase):
     def test_create_review(self):
         
-        url = reverse('forum-list')
+        url = reverse('article-list')
         response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
-
-
-class LearningPathTest(APITestCase):
-    def test_get_learningpath(self):
-        
-        url = reverse('forum-list')
-        response = self.client.get(url)
-        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
-
-
-class PathStepTest(APITestCase):
-    def test_link_pathstep(self):
-
-        url = reverse('forum-list')
-        response = self.client.get(url)
-        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
-
-
 
 
 

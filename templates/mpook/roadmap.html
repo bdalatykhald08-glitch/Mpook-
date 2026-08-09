@@ -1,11 +1,19 @@
-{% extends 'base.html' %} {% block content %} {% for n in ned %}
+{% extends 'base.html' %} {% block content %} {% for n in posts %}
 <div class="resourse">
-  <h2>{{n.name}}</h2>
-  <p>skill: {{n.skill}}</p>
-  <img src="{{n.image.urls}}" alt="{{n.name}}" />
+  <h2>{{ n.name }}</h2>
+  <p>query: {{ n.query }}</p>
+  {% if n.image %}
+  <img src="{{n.image.url}}" alt="{{n.name}}" />
+  {% endif %}
 </div>
 <form method="POST" enctype="multipart/form-data">
   {% csrf_token %} {{ form.as_p }}
   <button type="submit">save</button>
 </form>
+{% empty %}
+<p>
+  website for programming and cyber securty with AI to solve proplem logic
+  coding with asnwers and researches
+</p>
+
 {% endfor %} {% endblock content %}

@@ -17,3 +17,6 @@ def blog(request):
 def major(request):
    
     return render(request, 'pages/major.html')
+
+
+

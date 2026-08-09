@@ -1,21 +1,19 @@
 from django.urls import  path, include
-from .views import  CommunityViewSet, ForumViewSet, ProfileViewSet,  PostViewSet, AnswerViewSet, SearchViewSet, ReviewViewSet, LearningPathViewSet, PathStepViewSet
+from .views import   ProfileViewSet,  TagViewSet, QueryViewSet, BlogViewSet, ArticleViewSet
 from rest_framework.routers import DefaultRouter
+
+from .views import roadmap_view, resource_view
 
 router = DefaultRouter()
 
-router.register(r'communities', CommunityViewSet, basename='community'),
-router.register(r'Forums', ForumViewSet, basename='Forum_Field'),
-router.register(r'profiles', ProfileViewSet, basename='profile_info'),
-router.register(r'posts', PostViewSet, basename='post_info'),
-router.register(r'answers', AnswerViewSet, basename='answer_list'),
-router.register(r'searches', SearchViewSet, basename='search_list'),
-router.register(r'reviews', ReviewViewSet, basename='review_note'),
-router.register(r'learning_paths', LearningPathViewSet, basename='learn_path'),
-router.register(r'pathsteps', PathStepViewSet, basename='pathst')
 
-
+router.register(r'profiles', ProfileViewSet, basename='profile'),
+router.register(r'tags', TagViewSet, basename='tag'),
+router.register(r'queries', QueryViewSet, basename='query'),
+router.register(r'blogs', BlogViewSet, basename='blog'),
+router.register(r'articles', ArticleViewSet, basename='article'),
 urlpatterns = [
-    path('', include(router.urls)), 
-    
+    path('api/', include(router.urls)), 
+    path('', roadmap_view, name='roadmap'),
+    path('resource/', resource_view, name='resource'),
 ]

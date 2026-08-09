@@ -45,8 +45,12 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt',
     'mpook',
     'pages',
-    'corsheaders'
+    'corsheaders',
+    'django_extensions',
+    'debug_toolbar'
 ]
+
+
 
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
@@ -58,6 +62,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'debug_toolbar.middleware.DebugToolbarMiddleware'
 ]
 
 ROOT_URLCONF = 'roadmap.urls'
@@ -150,7 +155,9 @@ REST_FRAMEWORK = {
 
 CORS_ALLOW_ALL_ORIGINS = True
 ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['127.0.0.1', 'localhost'])
-
+INTERNAL_IPS = [
+    '127.0.0.1',
+]
 
 
 

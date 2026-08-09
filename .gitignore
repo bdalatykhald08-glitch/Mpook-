@@ -2,11 +2,13 @@
 
 
 .env
-*.sqlite3
-
+*.postgresql
+media/
 venv/
 .venv/
 /env/
-
+.pytest_cache/
+.coverage
+.vscode/
 __pycache__/
 *.pyc

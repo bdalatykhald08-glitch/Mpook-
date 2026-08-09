@@ -1,21 +1,28 @@
 from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticated
-from .models import Community, Forum, Profile, Post, Answer, Search, Review, LearningPath, PathStep
-from .serializers import CommunitySerializers, ForumSerializers,  ProfileSerializers, PostSerializers,  AnswerSerializers, SearchSerializers, ReviewSerializers, LearningPathSerializers,  PathStepSerializers 
-
+from .models import  Profile, Tag, Query, Blog, Article
+from .serializers import  ProfileSerializers, TagSerializers, QuerySerializers, BlogSerializers, ArticleSerializers
+from django.shortcuts import render
 
 
 # Create your views here.
-class CommunityViewSet(viewsets.ModelViewSet):
-    queryset = Community.objects.all()
-    serializer_class = CommunitySerializers
-    permission_classes = [IsAuthenticated]
-    
+def roadmap_view(request):
+    target_models = [
+        Profile, Tag, Query, Blog, Article
+    ]
+    context = {}
+    for model in target_models:
+        
+        context_key = f"{model.__name__.lower()}s"
 
-class ForumViewSet(viewsets.ModelViewSet):
-    queryset = Forum.objects.all()
-    serializer_class = ForumSerializers
-    permission_classes = [IsAuthenticated]
+        context[context_key] = model.objects.all()
+
+    return render(request, 'mpook/roadmap.html', context)
+
+
+def resource_view(request):
+
+    return render(request, 'mpook/resource.html')
 
 
 class ProfileViewSet(viewsets.ModelViewSet):
@@ -28,52 +35,45 @@ class ProfileViewSet(viewsets.ModelViewSet):
         serializer.save(user=self.request.user)
     
 
-class PostViewSet(viewsets.ModelViewSet):
-    queryset = Post.objects.all()
-    serializer_class = PostSerializers
+class TagViewSet(viewsets.ModelViewSet):
+    queryset = Tag.objects.all()
+    serializer_class = TagSerializers
     permission_classes = [IsAuthenticated]
     
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
     
 
-class AnswerViewSet(viewsets.ModelViewSet):
-    queryset = Answer.objects.all()
-    serializer_class = AnswerSerializers
+class QueryViewSet(viewsets.ModelViewSet):
+    queryset = Query.objects.all()
+    serializer_class = QuerySerializers
     permission_classes = [IsAuthenticated]
     
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
 
 
-class SearchViewSet(viewsets.ModelViewSet):
-    queryset = Search.objects.all()
-    serializer_class = SearchSerializers
+class BlogViewSet(viewsets.ModelViewSet):
+    queryset = Blog.objects.all()
+    serializer_class = BlogSerializers
     permission_classes = [IsAuthenticated]
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
     
 
-class ReviewViewSet(viewsets.ModelViewSet):
-    queryset = Review.objects.all()
-    serializer_class = ReviewSerializers
+class ArticleViewSet(viewsets.ModelViewSet):
+    queryset = Article.objects.all()
+    serializer_class = ArticleSerializers
     permission_classes = [IsAuthenticated]
     
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
     
 
-class LearningPathViewSet(viewsets.ModelViewSet):
-    queryset = LearningPath.objects.all() 
-    serializer_class =  LearningPathSerializers
-    permission_classes = [IsAuthenticated]
-    
-    def perform_create(self, serializer):
-        serializer.save(user=self.request.user)
-    
 
-class PathStepViewSet(viewsets.ModelViewSet):
-    queryset = PathStep.objects.all() 
-    serializer_class = PathStepSerializers
-    permission_classes = [IsAuthenticated]
+
+
+
+
+
