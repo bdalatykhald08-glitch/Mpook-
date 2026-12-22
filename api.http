@@ -1,52 +1,57 @@
-POST http://127.0.0.1:8000/api/token/
-Content-Type: application/json
-
-{
-    "username": "mpook",
-    "password": "mook55"
-}
+@baseUrl = http://127.0.0.1:8000
 ###
-
-GET  http://127.0.0.1:8000/communities/ 
-
-###
-
-POST  http://127.0.0.1:8000/communities/
-Content-Type: application/json
-Authorization:  Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzgyODI2Mzc3LCJpYXQiOjE3ODI4MjYwNzcsImp0aSI6ImRmNGM4YWJmNjE2MDRjNDJiZThjYWQ3MmFjMjQzMjAwIiwidXNlcl9pZCI6IjEifQ.0lZo52jKkJ8BHpsTDZkOx9Yfi6GwaLkKiYBeTJRll9M
-
-{
-    "name": "برمجة"
-}
-
-###
-GET http://127.0.0.1:8000/Forums/
-
-###
-
 GET http://127.0.0.1:8000/profiles/
 
 ###
+POST  http://127.0.0.1:8000/profiles/
+Content-Type: application/json
+Authorization: Bearer 
 
-GET http://127.0.0.1:8000/posts/
+{
+    "username": "my_username",
+    "password": "00000",
+}
+
+###
+GET http://127.0.0.1:8000/tags/
 
 ###
 
-GET http://127.0.0.1:8000/answers/
+GET http://127.0.0.1:8000/queries/
+
+###
+# @name login
+POST {{baseUrl}}/api/token/
+Content-Type: application/json
+
+{
+    "username": "Otay",
+    "password": "otay2222"
+}
 
 ###
 
-GET http://127.0.0.1:8000/searches/
+# @name refreshReq
+POST {{baseUrl}}/api/token/refresh/
+Content-Type: application/json
+
+{
+    "refresh": "{{}}"
+}
 
 ###
+POST {{baseUrl}}/queries/
+Content-Type: application/json
+Authorization: Bearer {}
 
-GET http://127.0.0.1:8000/reviews/
+{
+    "title": "how to code python",
+    "bug_text": "problem on visual code"
+}
 
 ###
-
-GET http://127.0.0.1:8000/learning_paths/
+GET http://127.0.0.1:8000/blogs/
 
 ###
-
-GET http://127.0.0.1:8000/pathsteps/
+POST http://127.0.0.1:8000/blogs/
 

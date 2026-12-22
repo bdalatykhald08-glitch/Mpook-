@@ -1,0 +1,1287 @@
+openapi: 3.0.3
+info:
+  title: Mpook API
+  version: 1.0.0
+paths:
+  /api/token/:
+    post:
+      operationId: api_token_create
+      description: |-
+        Takes a set of user credentials and returns an access and refresh JSON web
+        token pair to prove the authentication of those credentials.
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenObtainPair'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenObtainPair'
+          description: ''
+  /api/token/refresh/:
+    post:
+      operationId: api_token_refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      tags:
+      - api
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefresh'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /articles/:
+    get:
+      operationId: articles_list
+      tags:
+      - articles
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ArticleSerializers'
+          description: ''
+    post:
+      operationId: articles_create
+      tags:
+      - articles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ArticleSerializers'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ArticleSerializers'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ArticleSerializers'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleSerializers'
+          description: ''
+  /articles/{id}/:
+    get:
+      operationId: articles_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this article.
+        required: true
+      tags:
+      - articles
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleSerializers'
+          description: ''
+    put:
+      operationId: articles_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this article.
+        required: true
+      tags:
+      - articles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ArticleSerializers'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ArticleSerializers'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ArticleSerializers'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleSerializers'
+          description: ''
+    patch:
+      operationId: articles_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this article.
+        required: true
+      tags:
+      - articles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedArticleSerializers'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedArticleSerializers'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedArticleSerializers'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleSerializers'
+          description: ''
+    delete:
+      operationId: articles_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this article.
+        required: true
+      tags:
+      - articles
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /blogs/:
+    get:
+      operationId: blogs_list
+      tags:
+      - blogs
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BlogSerializers'
+          description: ''
+    post:
+      operationId: blogs_create
+      tags:
+      - blogs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BlogSerializers'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BlogSerializers'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BlogSerializers'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlogSerializers'
+          description: ''
+  /blogs/{id}/:
+    get:
+      operationId: blogs_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this blog.
+        required: true
+      tags:
+      - blogs
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlogSerializers'
+          description: ''
+    put:
+      operationId: blogs_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this blog.
+        required: true
+      tags:
+      - blogs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BlogSerializers'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BlogSerializers'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BlogSerializers'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlogSerializers'
+          description: ''
+    patch:
+      operationId: blogs_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this blog.
+        required: true
+      tags:
+      - blogs
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedBlogSerializers'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedBlogSerializers'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedBlogSerializers'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlogSerializers'
+          description: ''
+    delete:
+      operationId: blogs_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this blog.
+        required: true
+      tags:
+      - blogs
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /profiles/:
+    get:
+      operationId: profiles_list
+      parameters:
+      - in: query
+        name: code_field
+        schema:
+          type: string
+          title: مجالات برمجة
+          enum:
+          - Ai & Data Engineering
+          - Cybersecurity
+          - backend
+          - blockchain
+          - desktop_dev
+          - devops_cloud
+          - embedded_iot
+          - frontend
+          - fullstack
+          - game_dev
+          - mobile_dev
+          - qa_testing
+        description: |-
+          يجب أن يكون تخصصك في مجال برمجي و متعلق بالبرمجة مثل الأمن المعلومات والذكاء الأصطناعي
+
+          * `backend` - BACKEND
+          * `frontend` - FRONTEND
+          * `fullstack` - FULLSTACK
+          * `mobile_dev` - MOBILE_DEV
+          * `desktop_dev` - DESKTOP
+          * `game_dev` - GAME_DEV
+          * `devops_cloud` - DEVOPS_CLOUD
+          * `Cybersecurity` - CYBERSECUIRTY
+          * `Ai & Data Engineering` - AI & DATA
+          * `embedded_iot` - EMBEDDED_IOT
+          * `blockchain` - BLOCK_CHAIN
+          * `qa_testing` - TESTSING
+      tags:
+      - profiles
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProfileSerializers'
+          description: ''
+    post:
+      operationId: profiles_create
+      tags:
+      - profiles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProfileSerializers'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProfileSerializers'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProfileSerializers'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileSerializers'
+          description: ''
+  /profiles/{id}/:
+    get:
+      operationId: profiles_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this profile.
+        required: true
+      tags:
+      - profiles
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileSerializers'
+          description: ''
+    put:
+      operationId: profiles_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this profile.
+        required: true
+      tags:
+      - profiles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProfileSerializers'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ProfileSerializers'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ProfileSerializers'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileSerializers'
+          description: ''
+    patch:
+      operationId: profiles_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this profile.
+        required: true
+      tags:
+      - profiles
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedProfileSerializers'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedProfileSerializers'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedProfileSerializers'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileSerializers'
+          description: ''
+    delete:
+      operationId: profiles_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this profile.
+        required: true
+      tags:
+      - profiles
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /queries/:
+    get:
+      operationId: queries_list
+      parameters:
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - queries
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/QuerySerializers'
+          description: ''
+    post:
+      operationId: queries_create
+      tags:
+      - queries
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuerySerializers'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/QuerySerializers'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/QuerySerializers'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuerySerializers'
+          description: ''
+  /queries/{id}/:
+    get:
+      operationId: queries_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this query.
+        required: true
+      tags:
+      - queries
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuerySerializers'
+          description: ''
+    put:
+      operationId: queries_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this query.
+        required: true
+      tags:
+      - queries
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuerySerializers'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/QuerySerializers'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/QuerySerializers'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuerySerializers'
+          description: ''
+    patch:
+      operationId: queries_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this query.
+        required: true
+      tags:
+      - queries
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedQuerySerializers'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedQuerySerializers'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedQuerySerializers'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuerySerializers'
+          description: ''
+    delete:
+      operationId: queries_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this query.
+        required: true
+      tags:
+      - queries
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /tags/:
+    get:
+      operationId: tags_list
+      tags:
+      - tags
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TagSerializers'
+          description: ''
+    post:
+      operationId: tags_create
+      tags:
+      - tags
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TagSerializers'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TagSerializers'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TagSerializers'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TagSerializers'
+          description: ''
+  /tags/{id}/:
+    get:
+      operationId: tags_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this tag.
+        required: true
+      tags:
+      - tags
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TagSerializers'
+          description: ''
+    put:
+      operationId: tags_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this tag.
+        required: true
+      tags:
+      - tags
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TagSerializers'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TagSerializers'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TagSerializers'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TagSerializers'
+          description: ''
+    patch:
+      operationId: tags_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this tag.
+        required: true
+      tags:
+      - tags
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTagSerializers'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTagSerializers'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTagSerializers'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TagSerializers'
+          description: ''
+    delete:
+      operationId: tags_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this tag.
+        required: true
+      tags:
+      - tags
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+components:
+  schemas:
+    ArticleSerializers:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          type: integer
+          readOnly: true
+          title: كاتب المقال
+        blog:
+          type: integer
+        tag:
+          type: array
+          items:
+            type: integer
+        title:
+          type: string
+          title: عنوان المقال
+          description: عنوان المقال لموضوع تقني يتعلق بالبرمجة
+          maxLength: 80
+        content:
+          type: string
+          title: محتوي المفال
+          maxLength: 1000
+        url:
+          nullable: true
+          title: رابط
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 300
+          - type: string
+            maxLength: 0
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - blog
+      - content
+      - created_at
+      - id
+      - tag
+      - title
+      - updated_at
+      - user
+    BlogSerializers:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          type: integer
+          readOnly: true
+          title: صاحب المدونة
+        profile:
+          type: integer
+        name:
+          type: string
+          title: اسم المدونة
+          maxLength: 80
+        description:
+          type: string
+          title: وصف المدونة
+          maxLength: 350
+      required:
+      - description
+      - id
+      - name
+      - profile
+      - user
+    CodeFieldEnum:
+      enum:
+      - backend
+      - frontend
+      - fullstack
+      - mobile_dev
+      - desktop_dev
+      - game_dev
+      - devops_cloud
+      - Cybersecurity
+      - Ai & Data Engineering
+      - embedded_iot
+      - blockchain
+      - qa_testing
+      type: string
+      description: |-
+        * `backend` - BACKEND
+        * `frontend` - FRONTEND
+        * `fullstack` - FULLSTACK
+        * `mobile_dev` - MOBILE_DEV
+        * `desktop_dev` - DESKTOP
+        * `game_dev` - GAME_DEV
+        * `devops_cloud` - DEVOPS_CLOUD
+        * `Cybersecurity` - CYBERSECUIRTY
+        * `Ai & Data Engineering` - AI & DATA
+        * `embedded_iot` - EMBEDDED_IOT
+        * `blockchain` - BLOCK_CHAIN
+        * `qa_testing` - TESTSING
+    PatchedArticleSerializers:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          type: integer
+          readOnly: true
+          title: كاتب المقال
+        blog:
+          type: integer
+        tag:
+          type: array
+          items:
+            type: integer
+        title:
+          type: string
+          title: عنوان المقال
+          description: عنوان المقال لموضوع تقني يتعلق بالبرمجة
+          maxLength: 80
+        content:
+          type: string
+          title: محتوي المفال
+          maxLength: 1000
+        url:
+          nullable: true
+          title: رابط
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 300
+          - type: string
+            maxLength: 0
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedBlogSerializers:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          type: integer
+          readOnly: true
+          title: صاحب المدونة
+        profile:
+          type: integer
+        name:
+          type: string
+          title: اسم المدونة
+          maxLength: 80
+        description:
+          type: string
+          title: وصف المدونة
+          maxLength: 350
+    PatchedProfileSerializers:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          type: integer
+          readOnly: true
+          title: الملف الشخصي
+        code_field:
+          allOf:
+          - $ref: '#/components/schemas/CodeFieldEnum'
+          title: مجالات برمجة
+          description: |-
+            يجب أن يكون تخصصك في مجال برمجي و متعلق بالبرمجة مثل الأمن المعلومات والذكاء الأصطناعي
+
+            * `backend` - BACKEND
+            * `frontend` - FRONTEND
+            * `fullstack` - FULLSTACK
+            * `mobile_dev` - MOBILE_DEV
+            * `desktop_dev` - DESKTOP
+            * `game_dev` - GAME_DEV
+            * `devops_cloud` - DEVOPS_CLOUD
+            * `Cybersecurity` - CYBERSECUIRTY
+            * `Ai & Data Engineering` - AI & DATA
+            * `embedded_iot` - EMBEDDED_IOT
+            * `blockchain` - BLOCK_CHAIN
+            * `qa_testing` - TESTSING
+        tools_stack:
+          type: string
+          description: python-django-postersql
+          maxLength: 200
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        picture:
+          type: string
+          format: uri
+          nullable: true
+          title: صورة ملف الشخصي
+        dev_url:
+          nullable: true
+          title: رابط أعمالك
+          description: link website portfolio for Dev like github
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 500
+          - type: string
+            maxLength: 0
+        is_verified:
+          type: boolean
+          readOnly: true
+    PatchedQuerySerializers:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        profile:
+          type: integer
+        tag:
+          type: array
+          items:
+            type: integer
+        user:
+          type: integer
+          readOnly: true
+          title: كاتب
+        title:
+          type: string
+          title: عنوان
+          description: صيغة عنوان السؤال في أطار حل مشكلة منطقية في الأكواد
+          maxLength: 85
+        bug_text:
+          type: string
+          title: الخلل في الأكواد
+          maxLength: 500
+        explain:
+          type: string
+          title: شرح منطقي
+          maxLength: 500
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+    PatchedTagSerializers:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        slug:
+          type: string
+          maxLength: 100
+          pattern: ^[-a-zA-Z0-9_]+$
+    ProfileSerializers:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user:
+          type: integer
+          readOnly: true
+          title: الملف الشخصي
+        code_field:
+          allOf:
+          - $ref: '#/components/schemas/CodeFieldEnum'
+          title: مجالات برمجة
+          description: |-
+            يجب أن يكون تخصصك في مجال برمجي و متعلق بالبرمجة مثل الأمن المعلومات والذكاء الأصطناعي
+
+            * `backend` - BACKEND
+            * `frontend` - FRONTEND
+            * `fullstack` - FULLSTACK
+            * `mobile_dev` - MOBILE_DEV
+            * `desktop_dev` - DESKTOP
+            * `game_dev` - GAME_DEV
+            * `devops_cloud` - DEVOPS_CLOUD
+            * `Cybersecurity` - CYBERSECUIRTY
+            * `Ai & Data Engineering` - AI & DATA
+            * `embedded_iot` - EMBEDDED_IOT
+            * `blockchain` - BLOCK_CHAIN
+            * `qa_testing` - TESTSING
+        tools_stack:
+          type: string
+          description: python-django-postersql
+          maxLength: 200
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        picture:
+          type: string
+          format: uri
+          nullable: true
+          title: صورة ملف الشخصي
+        dev_url:
+          nullable: true
+          title: رابط أعمالك
+          description: link website portfolio for Dev like github
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 500
+          - type: string
+            maxLength: 0
+        is_verified:
+          type: boolean
+          readOnly: true
+      required:
+      - code_field
+      - created_at
+      - id
+      - is_verified
+      - user
+    QuerySerializers:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        profile:
+          type: integer
+        tag:
+          type: array
+          items:
+            type: integer
+        user:
+          type: integer
+          readOnly: true
+          title: كاتب
+        title:
+          type: string
+          title: عنوان
+          description: صيغة عنوان السؤال في أطار حل مشكلة منطقية في الأكواد
+          maxLength: 85
+        bug_text:
+          type: string
+          title: الخلل في الأكواد
+          maxLength: 500
+        explain:
+          type: string
+          title: شرح منطقي
+          maxLength: 500
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - bug_text
+      - created_at
+      - explain
+      - id
+      - profile
+      - tag
+      - title
+      - updated_at
+      - user
+    TagSerializers:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 100
+        slug:
+          type: string
+          maxLength: 100
+          pattern: ^[-a-zA-Z0-9_]+$
+      required:
+      - id
+      - name
+      - slug
+    TokenObtainPair:
+      type: object
+      properties:
+        username:
+          type: string
+          writeOnly: true
+        password:
+          type: string
+          writeOnly: true
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          readOnly: true
+      required:
+      - access
+      - password
+      - refresh
+      - username
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+          writeOnly: true
+      required:
+      - access
+      - refresh
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
