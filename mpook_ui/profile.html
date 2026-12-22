@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mpook - الملف الشخصي</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <nav class="nav">
+        <div class="nav-links">
+          <a data-page="queries" href="index.html">الاستفسارات</a>
+          <a data-page="blogs" href="blogs.html">المدونة</a>
+          <a data-page="articles" href="articles.html">المقالات</a>
+          <a data-page="profile" href="profile.html">الملف الشخصي</a>
+          <a data-page="login" href="login.html">تسجيل الدخول</a>
+        </div>
+        <button id="logout-btn" class="secondary" style="display:none;">خروج</button>
+      </nav>
+      <div class="header-row">
+        <h1>الملف الشخصي (Profiles)</h1>
+        <span id="auth-badge" class="badge"></span>
+      </div>
+      <p id="status" class="status"></p>
+      <section id="profile-list"></section>
+    </main>
+    <script type="module" src="js/profile.js"></script>
+  </body>
+</html>

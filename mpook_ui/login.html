@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mpook - تسجيل الدخول</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <nav class="nav">
+        <div class="nav-links">
+          <a data-page="queries" href="index.html">الاستفسارات</a>
+          <a data-page="blogs" href="blogs.html">المدونة</a>
+          <a data-page="articles" href="articles.html">المقالات</a>
+          <a data-page="profile" href="profile.html">الملف الشخصي</a>
+          <a data-page="login" href="login.html">تسجيل الدخول</a>
+        </div>
+        <button id="logout-btn" class="secondary" style="display:none;">خروج</button>
+      </nav>
+      <div class="header-row">
+        <h1>تسجيل الدخول</h1>
+        <span id="auth-badge" class="badge"></span>
+      </div>
+      <p id="status" class="status"></p>
+      <section class="card">
+        <form id="login-form" class="form">
+          <input id="username" type="text" placeholder="اسم المستخدم" required />
+          <input id="password" type="password" placeholder="كلمة المرور" required />
+          <button id="login-btn" type="submit">دخول</button>
+        </form>
+      </section>
+    </main>
+    <script type="module">
+      import { loginWithCredentials } from "./js/auth.js";
+      import { initLayout, setStatus } from "./js/ui.js";
+      initLayout("login");
+      const form = document.getElementById("login-form");
+      const btn = document.getElementById("login-btn");
+      const statusEl = document.getElementById("status");
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        btn.disabled = true;
+        setStatus(statusEl, "جاري التحقق...", "ok");
+        try {
+          const username = document.getElementById("username").value.trim();
+          const password = document.getElementById("password").value;
+          await loginWithCredentials(username, password);
+          setStatus(statusEl, "تم تسجيل الدخول بنجاح.", "ok");
+          window.location.href = "index.html";
+        } catch (err) {
+          setStatus(statusEl, err.message, "error");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>
